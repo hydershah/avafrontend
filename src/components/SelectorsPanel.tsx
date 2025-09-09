@@ -10,19 +10,29 @@ type SelectorState = {
   document: string;
   docType: string;
   agentInstruction: string;
+  selectedDocuments?: string[];
 };
 
-export default function SelectorsPanel() {
-  const [value, setValue] = useState<SelectorState>({
-    jurisdiction: "VARA",
-    sector: "Digital Assets",
+interface SelectorsPanelProps {
+  value?: SelectorState;
+  onChange?: (value: SelectorState) => void;
+}
+
+export default function SelectorsPanel({ value: externalValue, onChange: externalOnChange }: SelectorsPanelProps = {}) {
+  const [internalValue, setInternalValue] = useState<SelectorState>({
+    jurisdiction: "",
+    sector: "",
     area: "",
     document: "",
     docType: "",
     agentInstruction: "",
+    selectedDocuments: [],
   });
 
-  return <Selectors value={value} onChange={setValue} />;
+  const value = externalValue || internalValue;
+  const onChange = externalOnChange || setInternalValue;
+
+  return <Selectors value={value} onChange={onChange} />;
 }
 
 

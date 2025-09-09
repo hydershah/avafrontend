@@ -10,7 +10,7 @@ import { } from "lexical";
 import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
 
 function Placeholder() {
-  return <div className="absolute top-2 left-3 opacity-50">Start drafting…</div>;
+  return <div className="absolute top-2 left-3 opacity-70 text-[color:var(--muted)]">Start drafting…</div>;
 }
 
 export default function Editor() {
@@ -27,7 +27,7 @@ export default function Editor() {
 
   return (
     <LexicalComposer initialConfig={initialConfig}>
-      <div className="relative border border-white/10 rounded-md p-2 min-h-[240px]">
+      <div className="relative border border-[color:var(--glass-border)] rounded-md p-2 min-h-[240px]">
         <RichTextPlugin
           contentEditable={<ContentEditable className="min-h-[200px] outline-none" />}
           placeholder={<Placeholder />}
